@@ -24,6 +24,7 @@
 */
 
 
+#include <OpenBTSPaths.h>
 #include <arpa/inet.h>
 #include <cstdlib>
 #include <ctype.h>
@@ -52,7 +53,8 @@
 
 using namespace std;
 
-ConfigurationTable gConfig("/etc/OpenBTS/sipauthserve.db", "sipauthserve", getConfigurationKeys());
+// The config database lives in OPENBTS_CONFIG_DIR (./configure --with-config-dir); the environment can override it.
+ConfigurationTable gConfig(getenv("SIPAuthServeConfigFile") ? getenv("SIPAuthServeConfigFile") : OPENBTS_CONFIG_DIR "/sipauthserve.db", "sipauthserve", getConfigurationKeys());
 Log dummy("sipauthserve", gConfig.getStr("Log.Level").c_str(), LOG_LOCAL7);
 
 int my_udp_port;
@@ -349,7 +351,7 @@ main(int argc, char **argv)
 	si_me.sin_family = AF_INET;
 	si_me.sin_port = htons(my_udp_port);
 	si_me.sin_addr.s_addr = htonl(INADDR_ANY);
-	if (bind(aSocket, (sockaddr*)&si_me, sizeof(si_me)) == -1) {
+	if (::bind(aSocket, (sockaddr*)&si_me, sizeof(si_me)) == -1) {
 		LOG(ALERT) << "can't bind socket on port " << my_udp_port;
 		exit(1);
 	}

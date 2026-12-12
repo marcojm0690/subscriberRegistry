@@ -23,7 +23,9 @@
 # ACLOCAL_AMFLAGS = -I config
 
 AM_CPPFLAGS = $(STD_DEFINES_AND_INCLUDES)
-AM_CXXFLAGS := -Wall -pthread -ldl -DTIMESTAMP_ISO=`date +'"%Y-%m-%dT%H:%M:%S"'`
+# See the same fix in ../Makefile.common: don't rely on the ambient
+# compiler's default C++ standard.
+AM_CXXFLAGS := -Wall -pthread -ldl -std=gnu++17 -DTIMESTAMP_ISO=`date +'"%Y-%m-%dT%H:%M:%S"'`
 
 REPOREV = -D'REPO_REV="$(shell ./$(top_builddir)/Globals/GrabRepoInfo.sh $(top_builddir))"'
 
@@ -34,6 +36,12 @@ JSONBOX_INCLUDEDIR = $(top_srcdir)/NodeManager/JsonBox-0.4.3/include
 JSONDB_INCLUDEDIR = $(top_srcdir)/NodeManager/JSONDB
 
 STD_DEFINES_AND_INCLUDES = \
+	-DOPENBTS_ROOT_DIR='"$(OPENBTS_ROOT_DIR)"' \
+	-DOPENBTS_CONFIG_DIR='"$(OPENBTS_CONFIG_DIR)"' \
+	-DOPENBTS_RUN_DIR='"$(OPENBTS_RUN_DIR)"' \
+	-DOPENBTS_LOG_DIR='"$(OPENBTS_LOG_DIR)"' \
+	-DOPENBTS_LIB_DIR='"$(OPENBTS_LIB_DIR)"' \
+	-DOPENBTS_SUBSCRIBER_DB='"$(OPENBTS_SUBSCRIBER_DB)"' \
 	$(REPOREV) \
 	-I$(COMMON_INCLUDEDIR) \
 	-I$(GLOBALS_INCLUDEDIR) \

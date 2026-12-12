@@ -1,7 +1,7 @@
 [submodule "CommonLibs"]
 	path = CommonLibs
-	url = https://github.com/PentHertz/CommonLibs
-	branch = master
+	url = https://github.com/marcojm0690/CommonLibs.git
+	branch = macos
 [submodule "NodeManager"]
 	path = NodeManager
 	url = https://github.com/PentHertz/NodeManager

@@ -24,6 +24,7 @@
 */
 
 
+#include <OpenBTSPaths.h>
 #include <iostream>
 #include <sstream>
 #include <fstream>
@@ -52,7 +53,7 @@ ConfigurationKeyMap getConfigurationKeys()
 	ConfigurationKeyMap map;
 	ConfigurationKey *tmp;
 
-	tmp = new ConfigurationKey("SubscriberRegistry.A3A8","/OpenBTS/comp128",
+	tmp = new ConfigurationKey("SubscriberRegistry.A3A8",OPENBTS_ROOT_DIR "/comp128",
 		"",
 		ConfigurationKey::CUSTOMERWARN,
 		ConfigurationKey::FILEPATH,
@@ -63,7 +64,7 @@ ConfigurationKeyMap getConfigurationKeys()
 	map[tmp->getName()] = *tmp;
 	delete tmp;
 
-	tmp = new ConfigurationKey("SubscriberRegistry.db","/var/lib/asterisk/sqlite3dir/sqlite3.db",
+	tmp = new ConfigurationKey("SubscriberRegistry.db",OPENBTS_SUBSCRIBER_DB,
 		"",
 		ConfigurationKey::CUSTOMERWARN,
 		ConfigurationKey::FILEPATH,
